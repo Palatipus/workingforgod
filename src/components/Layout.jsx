@@ -86,7 +86,7 @@ export default function Layout() {
       </aside>
 
       <main className="min-w-0 flex-1 p-4 pb-[calc(6rem+env(safe-area-inset-bottom))] md:p-8 md:pb-8">
-        <div className="mb-4 flex items-center justify-between md:mb-6 md:justify-end">
+        <div className="relative mb-4 flex items-center justify-between md:mb-6 md:justify-end">
           <button onClick={() => setAccountOpen(true)} className="flex items-center gap-2 text-left md:hidden">
             <img src="/logo.png" alt="" className="h-9 w-9" />
             <span>

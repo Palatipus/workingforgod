@@ -76,7 +76,7 @@ export default function NotificationBell() {
   }
 
   return (
-    <div className="relative" ref={boxRef}>
+    <div className="md:relative" ref={boxRef}>
       <button onClick={() => setOpen(!open)} aria-label="Notifications"
         className="relative rounded-full border border-slate-200 bg-white p-2.5 text-slate-600 hover:bg-slate-50">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -91,7 +91,8 @@ export default function NotificationBell() {
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full z-40 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-2xl border border-slate-200 bg-white shadow-xl">
+        // On phones it spans the header (the bell isn't at the screen edge there); on desktop it hangs from the bell
+        <div className="absolute inset-x-0 top-full z-40 mt-2 rounded-2xl border border-slate-200 bg-white shadow-xl md:left-auto md:w-80">
           <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
             <span className="text-sm font-semibold">Notifications</span>
             {unread > 0 && (
@@ -100,11 +101,11 @@ export default function NotificationBell() {
               </button>
             )}
           </div>
-          <div className="max-h-96 divide-y divide-slate-100 overflow-y-auto">
+          <div className="max-h-[min(24rem,55vh)] divide-y divide-slate-100 overflow-y-auto">
             {items.map((n) => (
               <div key={n.id} onClick={() => openNotification(n)}
                 className={'cursor-pointer px-4 py-3 text-sm hover:bg-slate-50 ' + (n.is_read ? 'text-slate-400' : 'font-medium')}>
-                <div>{n.message}</div>
+                <div className="break-words">{n.message}</div>
                 <div className="mt-0.5 text-xs font-normal text-slate-400">{new Date(n.created_at).toLocaleString()}</div>
               </div>
             ))}
